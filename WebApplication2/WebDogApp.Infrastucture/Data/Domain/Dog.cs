@@ -4,31 +4,16 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace WebDogApp.Infrastucture
+using WebDogApp.Infrastructure.Data.Domain;
+
+namespace WebDogApp.Infrastucture.Data.Domain;
+  public class Dog
 {
-    using global::WebDogApp.Infrastructure.Data.Domain;
+    public int Id { get; set; }
 
-    using System.ComponentModel.DataAnnotations;
 
-    namespace WebDogApp.Infrastructure.Data.Domain
-    {
-        public class Dog
-        {
-            public int Id { get; set; }
+    public string Name { get; set; } = null!;
 
-            [Required]
-            [MaxLength(30)]
-            public string Name { get; set; } = null!;
-
-            [Range(0, 30)]
-            public int Age { get; set; }
-
-            [Required]
-            public int BreedId { get; set; }
-
-            public virtual Breed Breed { get; set; } = null!;
-
-            public string Picture { get; set; } = null!;
-        }
-    }
+    public virtual IEnumerable<Breed> Breeds { get; set; } = new List<Breed>();
+    public int BreedId { get; set; }
 }

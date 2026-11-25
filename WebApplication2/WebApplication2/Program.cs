@@ -3,6 +3,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace WebApplication2
 {
+    using global::WebDogApp.Contracts;
+    using global::WebDogApp.Infrastucture.Data.Domain.Infrastructure1;
+    using global::WebDogApp.Services;
+
     using Microsoft.AspNetCore.Identity;
     using Microsoft.EntityFrameworkCore;
 
@@ -38,9 +42,12 @@ namespace WebApplication2
                 .AddEntityFrameworkStores<ApplicationDbContext>();
 
                 builder.Services.AddControllersWithViews();
-
+                builder.Services.AddTransient<IBreedService, BreedService>();
                 var app = builder.Build();
-
+                app.PrepareDatabase();
+                builder.Services.AddDbContext<ApplicationDbContext>(options =>
+options.UseLazyLoadingProxies()
+    .UseSqlServer(connectionString));
                 // Configure the HTTP request pipeline.
                 if (app.Environment.IsDevelopment())
                 {

@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 
 using WebDogApp.Infrastructure.Data.Domain;
-using WebDogApp.Infrastucture.WebDogApp.Infrastructure.Data.Domain;
+using WebDogApp.Infrastucture.Data.Domain;
 
 namespace WebApplication2.Data
 {
