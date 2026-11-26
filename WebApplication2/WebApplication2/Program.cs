@@ -12,13 +12,11 @@ namespace WebApplication2
 
     using WebApplication2.Data;
 
-   
-
     namespace WebDogApp
     {
-        public class Program
+        public class Program 
         {
-            public static void Main(string[] args)
+            public static void Main(string[] args, WebApplication webApplication)
             {
                 var builder = WebApplication.CreateBuilder(args);
 
@@ -45,9 +43,7 @@ namespace WebApplication2
                 builder.Services.AddTransient<IBreedService, BreedService>();
                 var app = builder.Build();
                 app.PrepareDatabase();
-                builder.Services.AddDbContext<ApplicationDbContext>(options =>
-options.UseLazyLoadingProxies()
-    .UseSqlServer(connectionString));
+                
                 // Configure the HTTP request pipeline.
                 if (app.Environment.IsDevelopment())
                 {
@@ -72,6 +68,21 @@ options.UseLazyLoadingProxies()
                 app.MapRazorPages();
 
                 app.Run();
+                builder.Services.AddControllersWithViews();
+
+                builder.Services.AddControllersWithViews();
+
+                builder.Services.AddTransient<IBreedService, BreedService>();
+                builder.Services.AddTransient<IDogService, DogService>();
+
+                             
+
+               
+                {
+                }
+
+                app.PrepareDatabase();
+
             }
         }
     }
